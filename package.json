@@ -1,0 +1,86 @@
+{
+  "name": "doc-preview-harness",
+  "displayName": "Doc Preview (Harness Style)",
+  "description": "在 VS Code / Antigravity 侧边栏直接高保真预览 Word/Excel/PPT/PDF 文档，支持选择打开方式与显示文件位置（仿 DeepSeek Harness 体验）。",
+  "version": "0.1.2",
+  "publisher": "Richord-Li",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Richord-Li/doc-preview-vscode.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCustomEditor:docPreviewHarness.viewer",
+    "onCommand:docPreviewHarness.openPreview",
+    "onCommand:docPreviewHarness.revealInExplorer"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "docPreviewHarness.viewer",
+        "displayName": "文档预览 (Doc Preview)",
+        "priority": "default",
+        "selector": [
+          { "filenamePattern": "*.docx" },
+          { "filenamePattern": "*.doc" },
+          { "filenamePattern": "*.xlsx" },
+          { "filenamePattern": "*.xls" },
+          { "filenamePattern": "*.pptx" },
+          { "filenamePattern": "*.ppt" },
+          { "filenamePattern": "*.pdf" },
+          { "filenamePattern": "*.odt" },
+          { "filenamePattern": "*.ods" },
+          { "filenamePattern": "*.odp" },
+          { "filenamePattern": "*.rtf" }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "docPreviewHarness.openPreview",
+        "title": "使用文档预览打开 (Doc Preview)"
+      },
+      {
+        "command": "docPreviewHarness.revealInExplorer",
+        "title": "显示文件位置"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "docPreviewHarness.openPreview",
+          "when": "resourceExtname =~ /\\.(docx|doc|xlsx|xls|pptx|ppt|pdf|odt|ods|odp|rtf)$/i",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Doc Preview (Harness Style)",
+      "properties": {
+        "docPreviewHarness.cacheDir": {
+          "type": "string",
+          "default": "",
+          "description": "渲染页面缓存目录（留空则默认使用系统临时目录下的 doc-preview-cache）"
+        },
+        "docPreviewHarness.nodePath": {
+          "type": "string",
+          "default": "",
+          "description": "LibreOffice Kit 配套 Node.exe 路径（留空则自动探测）"
+        },
+        "docPreviewHarness.libreOfficeCliPath": {
+          "type": "string",
+          "default": "",
+          "description": "LibreOffice Kit CLI (cli.js) 路径（留空则自动探测）"
+        }
+      }
+    }
+  }
+}

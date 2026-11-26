@@ -1,0 +1,7 @@
+*.vsix
+node_modules/
+.DS_Store
+Thumbs.db
+.doc-preview-cache/
+__pycache__/
+*.pyc
